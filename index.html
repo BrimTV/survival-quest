@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Knowledge-Business Survival Quest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FFFFFF; }
+        .quiet-luxury-card { border-radius: 2rem; border: 1px solid #F4F5F6; transition: all 0.3s ease; }
+        .quiet-luxury-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        @keyframes bounce-subtle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .animate-cat { animation: bounce-subtle 3s infinite ease-in-out; }
+        .progress-bar-mint { background-color: #00B69B; }
+        .progress-bar-danger { background-color: #EF4444; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex items-center justify-center p-4">
+
+    <!-- GAME CONTAINER -->
+    <div id="game-root" class="max-w-4xl w-full bg-white quiet-luxury-card p-8 md:p-12 relative overflow-hidden">
+        <!-- Content will be injected here by script -->
+    </div>
+
+    <!-- FLOATING MASCOT -->
+    <div id="mascot-root" class="fixed bottom-8 right-8 z-50 animate-cat hidden md:block">
+        <div class="bg-white shadow-xl rounded-full p-6 border border-gray-100 flex items-center space-x-4">
+            <span id="cat-emoji" class="text-4xl">🐱</span>
+            <div class="max-w-[200px]">
+                <p id="cat-message" class="text-sm font-medium leading-tight text-gray-600">"Meow! Ready to launch your empire?"</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            screen: 'CHARACTER_SELECT',
+            character: null,
+            selectedTools: [],
+            techDebt: 10,
+            freeTime: 90,
+            encounterStep: 0,
+            encounters: [
+                {
+                    id: 'DM_TRAP',
+                    title: '🚨 ENCOUNTER 1: The Instagram DM Trap',
+                    scenario: 'A high-ticket lead comments on your viral post to get your free guide. How does your backend handle it?',
+                    options: [
+                        { id: 'A', text: 'Trigger standard ManyChat automation blueprint.', debt: 20, time: -15, msg: "😿 Meta API Timeout! ManyChat delayed by 12h. Lead left!", emoji: "😿" },
+                        { id: 'B', text: 'Deploy a lightweight custom Vibe-Code webhook.', debt: -10, time: 15, msg: "😸 Instant delivery! Lead qualified in 2 seconds. Pure magic!", emoji: "😸" }
+                    ]
+                },
+                {
+                    id: 'RETENTION_CRISIS',
+                    title: '👥 ENCOUNTER 2: The Retention Crisis',
+                    scenario: '50 new paid members just joined. How do you keep them past month 1?',
+                    options: [
+                        { id: 'A', text: 'Enable points-for-likes & leaderboards (Badge-ification).', debt: 15, time: -10, msg: "🐱 Mature audience got annoyed by spam. Community is dying.", emoji: "🐱" },
+                        { id: 'B', text: 'Automate high-value peer-to-peer connection rituals.', debt: -15, time: 20, msg: "😻 LTV goes to the moon! They are making friends automatically!", emoji: "😻" }
+                    ]
+                },
+                {
+                    id: 'SCALE_STORM',
+                    title: '🌪 ENCOUNTER 3: The Scaling Storm',
+                    scenario: 'Your course is blowing up. You need to segment users into VIP vs Starter tracks.',
+                    options: [
+                        { id: 'A', text: 'Build a complex Zapier/Make loop between 5 different apps.', debt: 25, time: -20, msg: "🙀 IT-Frankenstein Alert! A single update broke the whole chain.", emoji: "🙀" },
+                        { id: 'B', text: 'Code a direct conditional database routing script.', debt: -10, time: 10, msg: "😸 Solid as a rock. 100% reliability, zero monthly Zapier fees.", emoji: "😸" }
+                    ]
+                },
+                {
+                    id: 'SAAS_TRAP',
+                    title: '⛓ ENCOUNTER 4: The SaaS Trap',
+                    scenario: 'You want a unique interactive dashboard. Your platform (Kajabi/GHL) says "It\'s not a feature yet".',
+                    options: [
+                        { id: 'A', text: 'Wait for their next update and try to hack it with CSS.', debt: 10, time: -15, msg: "😿 Stuck in their box. Your business is limited by their dev roadmap.", emoji: "😿" },
+                        { id: 'B', text: 'Build a standalone micro-app and own your logic 100%.', debt: -15, time: 20, msg: "😼 Freedom! You own the tech, you own the experience.", emoji: "😼" }
+                    ]
+                },
+                {
+                    id: 'SURVIVAL_FINAL',
+                    title: '🔥 ENCOUNTER 5: The Ultimate Vibe-Check',
+                    scenario: 'You want to build a gamified lead magnet exactly like the one you are playing now. How?',
+                    options: [
+                        { id: 'A', text: 'Pay an agency $10k and wait for 2 months.', debt: 30, time: -10, msg: "😿 Slow and expensive. You are disconnected from your own tech.", emoji: "😿" },
+                        { id: 'B', text: 'Co-author it with AI (Vibe Coding) in just a few hours.', debt: -20, time: 25, msg: "😻 Bingo! This game was built exactly like that. Ready to learn?", emoji: "😻" }
+                    ]
+                }
+            ],
+            optimizationSlider: 50,
+            showLeadForm: false,
+            leadSource: ''
+        };
+
+        function render() {
+            const root = document.getElementById('game-root');
+            const catEmoji = document.getElementById('cat-emoji');
+            const catMessage = document.getElementById('cat-message');
+
+            if (state.screen === 'CHARACTER_SELECT') {
+                root.innerHTML = `
+                    <div class="text-center mb-12">
+                        <span class="bg-teal-50 text-teal-600 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Step 1: Choose Your Hero</span>
+                        <h1 class="text-4xl font-bold mt-4 text-gray-900">Who are you in the Arena?</h1>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        ${renderCharCard('WIZARD', '🧙‍♂️', 'The Course Wizard', 'Tons of content, but drowning in settings.')}
+                        ${renderCharCard('SULTAN', '👑', 'The Community Sultan', 'Afraid your group will turn into a ghost town.')}
+                        ${renderCharCard('COACH', '🎯', 'The High-Ticket Coach', 'Losing 80% of time to manual admin tasks.')}
+                    </div>
+                    <div class="mt-12 text-center">
+                        <button onclick="startSimulation()" class="bg-teal-500 text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-teal-600 transition-all ${!state.character ? 'opacity-50 cursor-not-allowed' : ''}" ${!state.character ? 'disabled' : ''}>
+                            Start Simulation
+                        </button>
+                    </div>
+                `;
+            } else if (state.screen === 'BUILD_STACK') {
+                root.innerHTML = `
+                    <div class="mb-8 flex justify-between items-end">
+                        <div class="space-y-2">
+                            <span class="bg-teal-50 text-teal-600 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Step 2: Architecture</span>
+                            <h2 class="text-3xl font-bold">Assemble Your Tech Stack</h2>
+                        </div>
+                        <div class="text-right hidden md:block">
+                            <p class="text-xs font-bold text-gray-400 mb-1">FREE TIME</p>
+                            <div class="w-48 h-3 bg-gray-100 rounded-full overflow-hidden">
+                                <div class="h-full progress-bar-mint transition-all duration-500" style="width: ${state.freeTime}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        ${renderTool('Kajabi', '🟢')} ${renderTool('GoHighLevel', '🔵')} ${renderTool('ClickFunnels', '🔴')} ${renderTool('ConvertKit', '🟣')}
+                        ${renderTool('ManyChat', '💬')} ${renderTool('Zapier/Make', '⚙️')} ${renderTool('Stripe', '💳')} ${renderTool('Notion', '📝')}
+                    </div>
+                    <div class="mt-10 p-6 bg-gray-50 rounded-2xl flex justify-between items-center border border-dashed border-gray-200">
+                        <div>
+                            <p class="text-sm font-bold text-gray-500">TECHNICAL DEBT</p>
+                            <p class="text-2xl font-bold ${state.techDebt > 50 ? 'text-red-500' : 'text-gray-900'}">${state.techDebt}%</p>
+                        </div>
+                        <button onclick="goToGauntlet()" class="bg-gray-900 text-white px-8 py-3 rounded-full font-bold hover:bg-black transition-all">
+                            Proceed to Launch Day
+                        </button>
+                    </div>
+                `;
+            } else if (state.screen === 'LAUNCH_GAUNTLET') {
+                const encounter = state.encounters[state.encounterStep];
+                root.innerHTML = `
+                    <div class="text-center mb-8">
+                        <span class="bg-red-50 text-red-500 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Encounter ${state.encounterStep + 1} of 5</span>
+                        <h2 class="text-3xl font-bold mt-4">${encounter.title}</h2>
+                        <p class="text-gray-500 mt-2 max-w-lg mx-auto">${encounter.scenario}</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${encounter.options.map((opt, i) => `
+                            <button onclick="handleEncounterChoice('${opt.id}')" class="p-6 quiet-luxury-card text-left group hover:border-teal-500">
+                                <span class="block text-xs font-bold text-gray-300 mb-2">OPTION ${opt.id}</span>
+                                <p class="text-lg font-semibold text-gray-700 group-hover:text-teal-600">${opt.text}</p>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (state.screen === 'RESULTS') {
+                if (state.showLeadForm) {
+                    renderLeadForm(root);
+                } else {
+                    const leakage = Math.round(((state.selectedTools.length * 4000) + (state.techDebt * 150)) * (1 - (state.optimizationSlider / 110)));
+                    root.innerHTML = `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <div class="space-y-6">
+                                <span class="bg-teal-50 text-teal-600 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Diagnostic Complete</span>
+                                <h2 class="text-4xl font-bold">Your Survival Report</h2>
+                                <div class="p-8 bg-gray-50 rounded-[3rem] text-center border border-gray-100">
+                                    <p class="text-sm font-bold text-gray-400 uppercase tracking-widest">Estimated Monthly Leakage</p>
+                                    <p class="text-6xl font-bold text-gray-900 mt-2">$${leakage.toLocaleString()}</p>
+                                    <div class="mt-8 space-y-4">
+                                        <p class="text-xs font-bold text-teal-600 uppercase">Optimize Retention Architecture</p>
+                                        <input type="range" min="0" max="100" value="${state.optimizationSlider}" oninput="updateSlider(this.value)" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-teal-500">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col justify-center space-y-6">
+                                <div class="p-6 quiet-luxury-card bg-white border-teal-100">
+                                    <h3 class="text-xl font-bold mb-4">Choose Your Solution:</h3>
+                                    <div class="space-y-3">
+                                        <button onclick="openLeadForm('VIBE_CODE')" class="w-full p-4 rounded-2xl border border-gray-100 hover:border-teal-500 text-left transition-all group">
+                                            <p class="font-bold group-hover:text-teal-600">🎓 Master Vibe-Coding</p>
+                                            <p class="text-xs text-gray-400">Join my Playground & learn to build this yourself.</p>
+                                        </button>
+                                        <button onclick="openLeadForm('FRACTIONAL_CTO')" class="w-full p-4 rounded-2xl bg-gray-900 text-white hover:bg-black text-left transition-all">
+                                            <p class="font-bold">👔 Claim Your Architecture</p>
+                                            <p class="text-xs opacity-70">Hire me as your Fractional CTO to fix everything.</p>
+                                        </button>
+                                        <button onclick="openLeadForm('GAMIFY_ME')" class="w-full p-4 rounded-2xl border-2 border-dashed border-teal-500 text-left transition-all hover:bg-teal-50 group">
+                                            <p class="font-bold text-teal-600">✨ I want this exact Lead Magnet</p>
+                                            <p class="text-xs text-gray-400">Request a custom interactive quest for your niche.</p>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="bg-teal-50 p-4 rounded-2xl flex items-center space-x-3">
+                                    <span class="text-2xl">🎒</span>
+                                    <p class="text-xs text-teal-800 font-medium">Join <b>Vibe Code Playground</b> on Skool automatically after requesting your audit.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function renderCharCard(id, emoji, title, desc) {
+            const isSelected = state.character === id;
+            return `
+                <div onclick="selectCharacter('${id}')" class="p-6 quiet-luxury-card cursor-pointer border-2 ${isSelected ? 'border-teal-500 bg-teal-50' : 'border-gray-100 bg-white'}">
+                    <span class="text-4xl block mb-4">${emoji}</span>
+                    <h3 class="text-lg font-bold mb-2">${title}</h3>
+                    <p class="text-sm text-gray-500">${desc}</p>
+                </div>
+            `;
+        }
+
+        function renderTool(name, emoji) {
+            const isSelected = state.selectedTools.includes(name);
+            return `
+                <div onclick="toggleTool('${name}')" class="p-4 rounded-2xl border-2 cursor-pointer transition-all ${isSelected ? 'border-teal-500 bg-teal-50' : 'border-gray-100 bg-white'}">
+                    <span class="text-xl mr-2">${emoji}</span>
+                    <span class="text-xs font-bold">${name}</span>
+                </div>
+            `;
+        }
+
+        function renderLeadForm(root) {
+            let title = "Get Your Custom Roadmap";
+            if (state.leadSource === 'VIBE_CODE') title = "Join Vibe Code Academy";
+            if (state.leadSource === 'GAMIFY_ME') title = "Build Your Interactive Quest";
+
+            root.innerHTML = `
+                <div class="max-w-md mx-auto text-center">
+                    <h2 class="text-3xl font-bold mb-2">${title}</h2>
+                    <p class="text-gray-400 text-sm mb-8">Leave your contact below. No tech drama, guaranteed.</p>
+                    <div class="space-y-4 text-left">
+                        <div>
+                            <label class="text-xs font-bold text-gray-400 ml-2 uppercase">Your Name</label>
+                            <input type="text" placeholder="Dmitrii Zvezdun" class="w-full p-4 rounded-2xl bg-gray-50 border-none mt-1 focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-400 ml-2 uppercase">Contact (TG or WhatsApp)</label>
+                            <input type="text" placeholder="@yourname or +1..." class="w-full p-4 rounded-2xl bg-gray-50 border-none mt-1 focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <button onclick="finish()" class="w-full bg-teal-500 text-white p-4 rounded-2xl font-bold shadow-lg hover:bg-teal-600 mt-4">
+                            Send Request & Join Skool
+                        </button>
+                    </div>
+                    <div class="mt-8 pt-8 border-t border-gray-100">
+                        <p class="text-xs text-gray-400 mb-4">🎁 Share this quest to unlock <b>"Vibe-Coding Prompts Guide"</b></p>
+                        <button class="text-teal-600 font-bold text-sm">Share to Unlock</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Logic Functions
+        function selectCharacter(id) { state.character = id; render(); }
+        function startSimulation() { state.screen = 'BUILD_STACK'; render(); }
+        function toggleTool(name) {
+            if (state.selectedTools.includes(name)) {
+                state.selectedTools = state.selectedTools.filter(t => t !== name);
+            } else {
+                state.selectedTools.push(name);
+            }
+            // Math
+            const count = state.selectedTools.length;
+            if (count <= 3) {
+                state.techDebt = 10 + count * 5;
+                state.freeTime = 90 - count * 5;
+                updateCat("🐱", "Meow! Looking solid so far.");
+            } else {
+                state.techDebt = 25 + (count - 3) * 20;
+                state.freeTime = 75 - (count - 3) * 20;
+                updateCat("🙀", "The IT-Frankenstein is rising! Too many tools!");
+            }
+            render();
+        }
+        function goToGauntlet() { state.screen = 'LAUNCH_GAUNTLET'; render(); }
+        function handleEncounterChoice(choiceId) {
+            const encounter = state.encounters[state.encounterStep];
+            const opt = encounter.options.find(o => o.id === choiceId);
+            state.techDebt += opt.debt;
+            state.freeTime += opt.time;
+            updateCat(opt.emoji, opt.msg);
+
+            setTimeout(() => {
+                if (state.encounterStep < state.encounters.length - 1) {
+                    state.encounterStep++;
+                    render();
+                } else {
+                    state.screen = 'RESULTS';
+                    render();
+                }
+            }, 2000);
+        }
+        function updateSlider(v) { 
+            state.optimizationSlider = v; 
+            if (v > 80) updateCat("😻", "Yes! This architecture is bulletproof!");
+            render(); 
+        }
+        function openLeadForm(source) { state.leadSource = source; state.showLeadForm = true; render(); }
+        function updateCat(emoji, msg) {
+            const catEmoji = document.getElementById('cat-emoji');
+            const catMessage = document.getElementById('cat-message');
+            if (catEmoji) catEmoji.innerText = emoji;
+            if (catMessage) catMessage.innerText = msg;
+        }
+        function finish() {
+            alert("Success! Check your Telegram/WhatsApp soon. Redirecting to Skool...");
+            window.location.href = "https://www.skool.com/vibe-code-playground";
+        }
+
+        render();
+    </script>
+</body>
+</html>
