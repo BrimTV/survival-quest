@@ -26,24 +26,17 @@
     <script type="text/babel">
         const { useState, useEffect, useRef, createElement } = React;
         
-        // Lucide Icon Helper
         const Icon = ({ name, className }) => {
             const spanRef = useRef(null);
-            
             useEffect(() => {
                 if (spanRef.current) {
                     spanRef.current.innerHTML = `<i data-lucide="${name}" class="${className || ''}"></i>`;
-                    window.lucide.createIcons({
-                        root: spanRef.current,
-                        nameAttr: 'data-lucide'
-                    });
+                    window.lucide.createIcons({ root: spanRef.current, nameAttr: 'data-lucide' });
                 }
-            }, [name, className]);
-            
+            }, [name, className, spanRef.current]);
             return <span ref={spanRef} className="inline-flex items-center justify-center"></span>;
         };
 
-        // --- DATA MODELS ---
         const CHARACTERS = [
             { id: 'WIZARD', title: 'The Creator', subtitle: 'Content Visionary', desc: 'You create world-class lessons, but in the backend, you are the bottleneck. Every tech update feels like a chore.', icon: 'wand-2', color: 'text-violet-500', bg: 'bg-violet-100', borderColor: 'border-violet-200' },
             { id: 'SULTAN', title: 'The Leader', subtitle: 'Community Builder', desc: 'You launched a premium community. But you secretly fear it will turn into a ghost town the second you step away.', icon: 'crown', color: 'text-amber-500', bg: 'bg-amber-100', borderColor: 'border-amber-200' },
@@ -75,51 +68,51 @@
             {
                 badge: "SCENARIO 1 OF 5",
                 title: "🚨 The Inbound Flood",
-                scenario: "A viral reel just brought 500 'READY' comments. People want your lead magnet. How does your backend deliver it?",
+                scenario: "A viral reel brought 500 'READY' comments. How does your backend deliver the link?",
                 options: [
-                    { id: 'A', label: "The Manual Grind", desc: "You and your VA manually DM the link to everyone to keep it 'authentic.'", tdDelta: 5, ftDelta: -20, catState: 'SAD_CRYING', consTitle: "Authentic, but unscalable.", consText: "You spent 6 hours typing. 40% of leads went cold before they even got the link. Your time is gone." },
-                    { id: 'B', label: "Standard ManyChat Template", desc: "Trigger a basic bot flow. Quick and dirty.", tdDelta: 15, ftDelta: 10, catState: 'PANICKED', consTitle: "The Spam Flag.", consText: "IG flagged your account for bot behavior due to generic loops. You saved time, but your organic reach just tanked." },
-                    { id: 'C', label: "Vibe-Coded Webhook", desc: "A lightweight custom edge function that qualifies and delivers instantly.", tdDelta: -10, ftDelta: 15, catState: 'CELEBRATING', consTitle: "Pure Magic.", consText: "Sub-second delivery. High personalization without the heavy bloat. You captured 500 leads while sleeping." }
+                    { id: 'A', label: "The Manual Grind", desc: "You manually DM the link to everyone to keep it 'authentic.'", tdDelta: 5, ftDelta: -20, catState: 'SAD_CRYING', consTitle: "Authentic, but unscalable.", consText: "You spent 6 hours typing. 40% of leads went cold. Your time is gone." },
+                    { id: 'B', label: "Standard ManyChat Template", desc: "Trigger a basic bot flow. Quick and dirty.", tdDelta: 15, ftDelta: 10, catState: 'PANICKED', consTitle: "The Spam Flag.", consText: "IG flagged your account for bot behavior. You saved time, but reach just tanked." },
+                    { id: 'C', label: "Vibe-Coded Webhook", desc: "A lightweight custom edge function that qualifies and delivers instantly.", tdDelta: -10, ftDelta: 15, catState: 'CELEBRATING', consTitle: "Pure Magic.", consText: "Sub-second delivery. You captured 500 leads while sleeping." }
                 ]
             },
             {
                 badge: "SCENARIO 2 OF 5",
                 title: "👻 The Ghost Town Crisis",
-                scenario: "50 new paid members just joined your premium Skool community. How do you ensure they don't churn after month 1?",
+                scenario: "50 new paid members just joined. How do you ensure they don't churn after month 1?",
                 options: [
-                    { id: 'A', label: "Turn on Gamification Gimmicks", desc: "Enable points-for-likes, childish badge-ification, and leaderboards.", tdDelta: 15, ftDelta: -5, catState: 'SAD_CRYING', consTitle: "Mature audiences hate spam.", consText: "Your premium members got annoyed by low-value 'Great post!' comments just for points. They muted the group and churned." },
-                    { id: 'B', label: "Message Everyone Personally", desc: "Send 50 individual voice notes checking in on their progress.", tdDelta: 5, ftDelta: -25, catState: 'COFFEE', consTitle: "Warm, but a time trap.", consText: "They loved the attention, but you just burned your entire week. You can't scale this to 500 members without burning out." },
-                    { id: 'C', label: "Automated Peer-to-Peer Rituals", desc: "Systematize onboarding checkpoints that connect members to each other.", tdDelta: -15, ftDelta: 20, catState: 'CELEBRATING', consTitle: "The Community Flywheel.", consText: "Members form real bonds. They stay for the network, not just the content. Engagement scales automatically." }
+                    { id: 'A', label: "Turn on Gamification Gimmicks", desc: "Enable points-for-likes, childish badge-ification, and leaderboards.", tdDelta: 15, ftDelta: -5, catState: 'SAD_CRYING', consTitle: "Mature audiences hate spam.", consText: "Members got annoyed by low-value comments. They muted the group and churned." },
+                    { id: 'B', label: "Message Everyone Personally", desc: "Send 50 individual voice notes checking in on their progress.", tdDelta: 5, ftDelta: -25, catState: 'COFFEE', consTitle: "Warm, but a time trap.", consText: "They loved it, but you burned your entire week. You can't scale this to 500." },
+                    { id: 'C', label: "Automated Peer-to-Peer Rituals", desc: "Systematize onboarding checkpoints that connect members to each other.", tdDelta: -15, ftDelta: 20, catState: 'CELEBRATING', consTitle: "The Flywheel.", consText: "Members form real bonds. Engagement scales automatically." }
                 ]
             },
             {
                 badge: "SCENARIO 3 OF 5",
                 title: "💸 The Silent Refund",
-                scenario: "A member who finished 80% of your program suddenly requests a refund via Stripe without a single word of explanation.",
+                scenario: "A member who consumed 80% suddenly requests a refund via Stripe without explanation.",
                 options: [
-                    { id: 'A', label: "Refund Silently", desc: "Just hit refund. Avoid the conflict and move on.", tdDelta: 10, ftDelta: -5, catState: 'SAD_CRYING', consTitle: "Peaceful, but blind.", consText: "You lost the money AND the data. You have no idea what broke in their journey, so the next student will hit the same wall." },
-                    { id: 'B', label: "Argue the Policy", desc: "Point out they consumed 80% of the content and refuse.", tdDelta: 20, ftDelta: -10, catState: 'PANICKED', consTitle: "Right, but costly.", consText: "They initiate a chargeback. Stripe dings your account health, and they leave a toxic review that costs you 3 future sales." },
-                    { id: 'C', label: "Automated 'Exit Interview' Flow", desc: "A frictionless offboarding logic that offers a downsell or captures raw feedback.", tdDelta: -5, ftDelta: 10, catState: 'HAPPY', consTitle: "Data is gold.", consText: "They felt heard. You saved 30% of refunds via automated downsells, and gathered critical insights to fix your course." }
+                    { id: 'A', label: "Refund Silently", desc: "Just hit refund. Avoid the conflict and move on.", tdDelta: 10, ftDelta: -5, catState: 'SAD_CRYING', consTitle: "Peaceful, but blind.", consText: "You lost the money AND the data. You have no idea what broke in their journey." },
+                    { id: 'B', label: "Argue the Policy", desc: "Point out they consumed 80% and refuse.", tdDelta: 20, ftDelta: -10, catState: 'PANICKED', consTitle: "Right, but costly.", consText: "They initiate a chargeback. Stripe dings your account health. Sales tank." },
+                    { id: 'C', label: "Automated Exit Flow", desc: "A frictionless offboarding logic that offers a downsell or captures feedback.", tdDelta: -5, ftDelta: 10, catState: 'HAPPY', consTitle: "Data is gold.", consText: "They felt heard. You saved 30% of refunds via automated downsells." }
                 ]
             },
             {
                 badge: "SCENARIO 4 OF 5",
                 title: "🔗 The SaaS Trap",
-                scenario: "You want to add a unique interactive feature to your community, but your main platform doesn't support it natively. How do you build it?",
+                scenario: "You want a unique interactive feature, but your platform doesn't support it natively. How?",
                 options: [
-                    { id: 'A', label: "The Frankenstein Fix", desc: "Duct-tape 3 different SaaS tools together using Zapier for $150/mo.", tdDelta: 20, ftDelta: -15, catState: 'PANICKED', consTitle: "The Frankenstein Tax.", consText: "It breaks silently. Leads fall through the cracks. And worst of all: you don't even own the infrastructure. You're just renting it." },
-                    { id: 'B', label: "The Waiting Game", desc: "Submit a feature request to the platform and hope they build it.", tdDelta: 0, ftDelta: -5, catState: 'COFFEE', consTitle: "Stagnation.", consText: "You waited 18 months. Your community got bored and your competitors moved faster." },
-                    { id: 'C', label: "Custom Vibe-Coded Micro-App", desc: "Deploy an isolated, custom-coded edge function that you own 100%.", tdDelta: -15, ftDelta: 15, catState: 'CELEBRATING', consTitle: "Total Ownership.", consText: "Zero monthly fees. No Zapier delays. You own the logic, and it works exactly how your business needs it to." }
+                    { id: 'A', label: "The Frankenstein Fix", desc: "Duct-tape 3 different SaaS tools together using Zapier for $150/mo.", tdDelta: 20, ftDelta: -15, catState: 'PANICKED', consTitle: "The Frankenstein Tax.", consText: "It breaks silently. Leads fall through the cracks. You don't even own the infrastructure." },
+                    { id: 'B', label: "The Waiting Game", desc: "Submit a feature request to the platform and hope they build it.", tdDelta: 0, ftDelta: -5, catState: 'COFFEE', consTitle: "Stagnation.", consText: "You waited 18 months. Your community got bored." },
+                    { id: 'C', label: "Custom Micro-App", desc: "Deploy an isolated, custom-coded edge function that you own 100%.", tdDelta: -15, ftDelta: 15, catState: 'CELEBRATING', consTitle: "Total Ownership.", consText: "Zero monthly fees. No Zapier delays. You own the logic 100%." }
                 ]
             },
             {
                 badge: "SCENARIO 5 OF 5",
                 title: "🧠 The AI Superpower",
-                scenario: "You realize you need a high-converting interactive lead magnet (just like the game you're playing right now!). What's your move?",
+                scenario: "You need an interactive lead magnet (like this game!). What's your move?",
                 options: [
-                    { id: 'A', label: "Hire a Traditional Agency", desc: "Pay developers $10,000 and wait 2 months for delivery.", tdDelta: 10, ftDelta: 5, catState: 'SAD_CRYING', consTitle: "Slow and expensive.", consText: "It looks good, but every tiny text change you want to make costs another $500 and takes a week of emails." },
-                    { id: 'B', label: "Buy a Generic Template", desc: "Pay $99/mo for a standard quiz software that everyone else uses.", tdDelta: 10, ftDelta: 0, catState: 'COFFEE', consTitle: "The 'Cheap' Vibe.", consText: "It looks exactly like your competitors' funnels. Premium clients notice the generic vibe and bounce." },
-                    { id: 'C', label: "Co-Author it with AI (Vibe-Coding)", desc: "Use plain English to generate the exact app you want without knowing syntax.", tdDelta: -20, ftDelta: 20, catState: 'SMART', consTitle: "The Paradigm Shift.", consText: "Welcome to Vibe-Coding. You built a custom asset in a weekend. You own the code. You are now the architect." }
+                    { id: 'A', label: "Hire a Traditional Agency", desc: "Pay developers $10,000 and wait 2 months for delivery.", tdDelta: 10, ftDelta: 5, catState: 'SAD_CRYING', consTitle: "Slow and expensive.", consText: "Every tiny text change costs another $500 and takes a week of emails." },
+                    { id: 'B', label: "Buy a Generic Template", desc: "Pay $99/mo for standard quiz software everyone else uses.", tdDelta: 10, ftDelta: 0, catState: 'COFFEE', consTitle: "The 'Cheap' Vibe.", consText: "It looks exactly like your competitors. Premium clients notice the generic vibe." },
+                    { id: 'C', label: "Co-Author with AI", desc: "Use plain English to generate the exact app you want with AI.", tdDelta: -20, ftDelta: 20, catState: 'SMART', consTitle: "The Paradigm Shift.", consText: "Welcome to Vibe-Coding. You built a custom asset in a weekend. You are the architect." }
                 ]
             }
         ];
@@ -127,11 +120,11 @@
         const Mascot = ({ state, customMsg }) => {
             const current = MASCOT_STATES[state] || MASCOT_STATES.NEUTRAL;
             return (
-                <div className={`fixed bottom-6 right-6 max-w-xs w-72 rounded-3xl p-4 shadow-2xl border-2 border-slate-100 ${current.bg} transition-all duration-500 transform hover:-translate-y-2 z-50 flex items-start gap-4`}>
-                    <div className="text-4xl animate-bounce">{current.emoji}</div>
+                <div className={`fixed bottom-4 right-4 max-w-xs w-64 rounded-2xl p-3 shadow-xl border border-slate-100 ${current.bg} transition-all duration-500 z-50 flex items-start gap-3 md:bottom-6 md:right-6 md:w-72 md:p-4`}>
+                    <div className="text-3xl animate-bounce md:text-4xl">{current.emoji}</div>
                     <div className="flex-1">
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Tech-Cat Says:</p>
-                        <p className="text-sm font-semibold text-slate-800 leading-snug">{customMsg || current.msg}</p>
+                        <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Tech-Cat:</p>
+                        <p className="text-xs font-semibold text-slate-800 leading-tight md:text-sm">{customMsg || current.msg}</p>
                     </div>
                 </div>
             );
@@ -139,17 +132,14 @@
 
         const ProgressBar = ({ label, value, colorClass, icon }) => (
             <div className="w-full">
-                <div className="flex justify-between mb-2">
-                    <span className="font-bold text-slate-600 flex items-center gap-2 text-[10px] uppercase tracking-widest">
-                        <Icon name={icon} className={`w-3 h-3 ${colorClass}`} /> {label}
+                <div className="flex justify-between mb-1">
+                    <span className="font-bold text-slate-600 flex items-center gap-1.5 text-[9px] uppercase tracking-widest">
+                        <Icon name={icon} className={`w-2.5 h-2.5 ${colorClass}`} /> {label}
                     </span>
-                    <span className="font-black text-slate-900 text-sm">{Math.round(value)}%</span>
+                    <span className="font-black text-slate-900 text-xs">{Math.round(value)}%</span>
                 </div>
-                <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div 
-                        className={`h-full transition-all duration-700 ease-out ${colorClass.replace('text-', 'bg-')}`}
-                        style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
-                    />
+                <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div className={`h-full transition-all duration-700 ease-out ${colorClass.replace('text-', 'bg-')}`} style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
                 </div>
             </div>
         );
@@ -190,79 +180,54 @@
 
             const handleNextEncounter = () => {
                 if (encStep < ENCOUNTERS.length - 1) {
-                    setEncStep(prev => prev + 1);
-                    setChoice(null);
-                    setScreen('ENCOUNTER');
-                    setMascotState('NEUTRAL');
+                    setEncStep(prev => prev + 1); setChoice(null); setScreen('ENCOUNTER'); setMascotState('NEUTRAL');
                 } else {
-                    setScreen('RESULTS');
-                    setMascotState(techDebt > 40 ? 'COFFEE' : 'CELEBRATING');
+                    setScreen('RESULTS'); setMascotState(techDebt > 40 ? 'COFFEE' : 'CELEBRATING');
                 }
             };
 
-            const handlePathSelect = (path) => {
-                setCapturePath(path);
-                setScreen('LEAD_CAPTURE');
-                setMascotState('SMART');
-            };
-
-            const submitLead = (e) => {
-                e.preventDefault();
-                setScreen('SUCCESS');
-                setMascotState('CELEBRATING');
-                setTimeout(() => { window.location.href = "https://www.skool.com/vibe-code-playground"; }, 3000);
-            };
-
-            const resetSim = () => {
-                setScreen('CHAR_SELECT'); setCharacter(null); setTools([]); setTechDebt(10); setFreeTime(90);
-                setEncStep(0); setChoice(null); setSlider(0); setCapturePath(null); setFormData({ name: '', handle: '' });
-                setShared(false); setMascotState('NEUTRAL');
-            };
+            const handlePathSelect = (path) => { setCapturePath(path); setScreen('LEAD_CAPTURE'); setMascotState('SMART'); };
+            const submitLead = (e) => { e.preventDefault(); setScreen('SUCCESS'); setMascotState('CELEBRATING'); setTimeout(() => { window.location.href = "https://www.skool.com/vibe-code-playground"; }, 3000); };
+            const resetSim = () => { setScreen('CHAR_SELECT'); setCharacter(null); setTools([]); setTechDebt(10); setFreeTime(90); setEncStep(0); setChoice(null); setSlider(0); setCapturePath(null); setFormData({ name: '', handle: '' }); setShared(false); setMascotState('NEUTRAL'); };
 
             const renderHeader = (stepNum, stepName, totalSteps = 4) => (
-                <div className="text-center mb-10">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-teal-100 text-teal-800 font-bold text-[10px] tracking-[0.2em] mb-4 uppercase">
+                <div className="text-center mb-4 md:mb-6">
+                    <span className="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 font-bold text-[9px] tracking-widest uppercase">
                         Step {stepNum} of {totalSteps}: {stepName}
                     </span>
                 </div>
             );
 
             return (
-                <div className="min-h-screen bg-[#FDFDFF] font-sans text-slate-900 selection:bg-teal-200 selection:text-teal-900 pb-24">
-                    <header className="max-w-5xl mx-auto px-6 py-8 flex justify-between items-center">
-                        <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-teal-500 flex items-center justify-center text-white font-black shadow-lg shadow-teal-200">KQ</div>
-                            <span className="font-black text-xl tracking-tight">Knowledge Quest</span>
+                <div className="min-h-screen bg-[#FDFDFF] font-sans text-slate-900 selection:bg-teal-200 selection:text-teal-900 pb-20">
+                    <header className="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center border-b border-slate-50 mb-4 md:py-6">
+                        <div className="flex items-center gap-2">
+                            <div className="w-8 h-8 rounded-lg bg-teal-500 flex items-center justify-center text-white font-black shadow-md">KQ</div>
+                            <span className="font-black text-lg tracking-tight">Knowledge Quest</span>
                         </div>
-                        <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 tracking-widest uppercase">
-                            <div className="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></div> System Active
+                        <div className="flex items-center gap-2 text-[9px] font-bold text-slate-400 tracking-widest uppercase">
+                            <div className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></div> Active
                         </div>
                     </header>
 
-                    <main className="max-w-5xl mx-auto px-6">
+                    <main className="max-w-4xl mx-auto px-4">
                         {screen === 'CHAR_SELECT' && (
-                            <div className="animate-in fade-in duration-700">
+                            <div className="animate-in fade-in duration-500">
                                 {renderHeader(1, "The Hook")}
-                                <div className="text-center mb-12">
-                                    <h1 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">Who are you in the arena?</h1>
-                                    <p className="text-slate-500 text-lg">Choose your starting profile to begin the survival simulation.</p>
-                                </div>
-                                <div className="grid md:grid-cols-3 gap-6 mb-12">
+                                <h1 className="text-3xl md:text-4xl font-black mb-2 text-center tracking-tight">Who are you in the arena?</h1>
+                                <p className="text-slate-500 text-sm text-center mb-8">Choose your starting profile.</p>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
                                     {CHARACTERS.map(c => (
-                                        <button key={c.id} onClick={() => { setCharacter(c.id); setMascotState('HAPPY'); }} className={`text-left p-8 rounded-3xl transition-all duration-300 transform ${character === c.id ? `bg-white shadow-2xl border-4 ${c.borderColor} scale-105` : 'bg-white shadow-sm border-2 border-slate-100 hover:border-teal-300 hover:shadow-md'}`}>
-                                            <div className={`w-14 h-14 rounded-2xl ${c.bg} flex items-center justify-center mb-6`}>
-                                                <Icon name={c.icon} className={`w-7 h-7 ${c.color}`} />
-                                            </div>
-                                            <h3 className="text-xl font-black mb-1">{c.title}</h3>
-                                            <p className={`text-xs font-bold uppercase tracking-widest mb-4 ${c.color}`}>{c.subtitle}</p>
-                                            <p className="text-slate-600 text-sm leading-relaxed">{c.desc}</p>
+                                        <button key={c.id} onClick={() => { setCharacter(c.id); setMascotState('HAPPY'); }} className={`text-left p-6 rounded-2xl transition-all duration-300 transform ${character === c.id ? `bg-white shadow-xl border-2 border-teal-500 scale-[1.02]` : 'bg-white shadow-sm border border-slate-100 hover:border-teal-200'}`}>
+                                            <div className={`w-10 h-10 rounded-xl ${c.bg} flex items-center justify-center mb-4`}><Icon name={c.icon} className={`w-5 h-5 ${c.color}`} /></div>
+                                            <h3 className="text-lg font-black mb-0.5">{c.title}</h3>
+                                            <p className={`text-[10px] font-bold uppercase tracking-wider mb-2 ${c.color}`}>{c.subtitle}</p>
+                                            <p className="text-slate-600 text-xs leading-relaxed">{c.desc}</p>
                                         </button>
                                     ))}
                                 </div>
                                 <div className="text-center">
-                                    <button disabled={!character} onClick={() => setScreen('STACK')} className={`px-10 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all ${character ? 'bg-slate-900 text-white shadow-xl hover:-translate-y-1' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}>
-                                        Build Your Stack <Icon name="arrow-right" className="inline ml-2 w-4 h-4"/>
-                                    </button>
+                                    <button disabled={!character} onClick={() => setScreen('STACK')} className={`px-8 py-3 rounded-full font-bold text-xs tracking-widest uppercase transition-all ${character ? 'bg-slate-900 text-white shadow-lg hover:-translate-y-0.5' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}>Build Your Stack <Icon name="arrow-right" className="inline ml-1.5 w-3.5 h-3.5"/></button>
                                 </div>
                             </div>
                         )}
@@ -270,54 +235,47 @@
                         {screen === 'STACK' && (
                             <div className="animate-in fade-in duration-500">
                                 {renderHeader(2, "Infrastructure")}
-                                <div className="text-center mb-8">
-                                    <h1 className="text-4xl font-black mb-4 tracking-tight">Assemble Your Tech Stack</h1>
-                                    <p className="text-slate-500 text-lg">Select the tools running your business. Watch the gauges.</p>
-                                </div>
-                                <div className="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 mb-10 flex flex-col md:flex-row gap-8">
-                                    <ProgressBar label="Tech Debt & Chaos" value={techDebt} colorClass={techDebt > 50 ? 'text-red-500' : 'text-orange-500'} icon="alert-triangle" />
+                                <h1 className="text-3xl font-black mb-2 text-center tracking-tight">Assemble Your Stack</h1>
+                                <div className="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100 mb-6 flex flex-col md:flex-row gap-4">
+                                    <ProgressBar label="Tech Debt" value={techDebt} colorClass={techDebt > 50 ? 'text-red-500' : 'text-orange-500'} icon="alert-triangle" />
                                     <ProgressBar label="Time Freedom" value={freeTime} colorClass="text-teal-500" icon="clock" />
                                 </div>
-                                <div className={`grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-3xl transition-all duration-500 ${tools.length >= 5 ? 'bg-red-50 border-2 border-red-200' : 'bg-transparent'}`}>
+                                <div className={`grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-2xl transition-all duration-500 ${tools.length >= 5 ? 'bg-red-50 border border-red-100' : 'bg-transparent'}`}>
                                     {TOOLS.map(t => {
                                         const isSelected = tools.includes(t.id);
                                         return (
-                                            <button key={t.id} onClick={() => handleToolToggle(t.id)} className={`relative flex flex-col items-center p-6 rounded-2xl transition-all duration-300 ${isSelected ? 'bg-white border-2 border-teal-500 shadow-lg scale-105' : 'bg-white border-2 border-slate-100 hover:border-teal-200'}`}>
-                                                {isSelected && <Icon name="check-circle-2" className="absolute top-3 right-3 w-5 h-5 text-teal-500" />}
-                                                <Icon name={t.icon} className={`w-8 h-8 mb-3 ${t.color}`} />
-                                                <span className="font-bold text-sm text-slate-800">{t.name}</span>
+                                            <button key={t.id} onClick={() => handleToolToggle(t.id)} className={`relative flex flex-col items-center p-4 rounded-xl transition-all duration-300 ${isSelected ? 'bg-white border-2 border-teal-500 shadow-md scale-105' : 'bg-white border border-slate-100 hover:border-teal-200'}`}>
+                                                {isSelected && <Icon name="check-circle-2" className="absolute top-2 right-2 w-4 h-4 text-teal-500" />}
+                                                <Icon name={t.icon} className={`w-6 h-6 mb-2 ${t.color}`} />
+                                                <span className="font-bold text-[11px] text-slate-800">{t.name}</span>
                                             </button>
                                         )
                                     })}
                                 </div>
-                                <div className="mt-12 flex justify-center gap-4">
-                                    <button onClick={() => setScreen('CHAR_SELECT')} className="px-8 py-4 rounded-full font-bold text-sm text-slate-500 bg-white border-2 border-slate-200 hover:bg-slate-50">Back</button>
-                                    <button disabled={tools.length === 0} onClick={() => setScreen('ENCOUNTER')} className={`px-10 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all ${tools.length > 0 ? 'bg-slate-900 text-white shadow-xl hover:-translate-y-1' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}>
-                                        Start The Gauntlet <Icon name="arrow-right" className="inline ml-2 w-4 h-4"/>
-                                    </button>
+                                <div className="mt-8 flex justify-center gap-3">
+                                    <button onClick={() => setScreen('CHAR_SELECT')} className="px-6 py-3 rounded-full font-bold text-xs text-slate-500 bg-white border border-slate-200 hover:bg-slate-50">Back</button>
+                                    <button disabled={tools.length === 0} onClick={() => setScreen('ENCOUNTER')} className={`px-8 py-3 rounded-full font-bold text-xs tracking-widest uppercase transition-all ${tools.length > 0 ? 'bg-slate-900 text-white shadow-lg hover:-translate-y-0.5' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}>Start The Gauntlet <Icon name="arrow-right" className="inline ml-1.5 w-3.5 h-3.5"/></button>
                                 </div>
                             </div>
                         )}
 
                         {screen === 'ENCOUNTER' && (
-                            <div className="max-w-3xl mx-auto animate-in fade-in duration-500">
+                            <div className="max-w-2xl mx-auto animate-in fade-in duration-500">
                                 {renderHeader(3, "The Gauntlet")}
-                                <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden">
-                                    <div className="p-8 md:p-12">
-                                        <span className="inline-block px-3 py-1 rounded-lg bg-orange-100 text-orange-800 font-bold text-[10px] tracking-widest mb-6 uppercase">
-                                            {ENCOUNTERS[encStep].badge}
-                                        </span>
-                                        <h2 className="text-3xl font-black mb-6 leading-tight">{ENCOUNTERS[encStep].title}</h2>
-                                        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 mb-8">
-                                            <p className="text-lg text-slate-700 leading-relaxed font-medium">"{ENCOUNTERS[encStep].scenario}"</p>
+                                <div className="bg-white rounded-[2rem] shadow-xl border border-slate-50 overflow-hidden">
+                                    <div className="p-6 md:p-8">
+                                        <span className="inline-block px-2 py-0.5 rounded-lg bg-orange-50 text-orange-700 font-bold text-[9px] tracking-widest mb-3 uppercase">{ENCOUNTERS[encStep].badge}</span>
+                                        <h2 className="text-2xl font-black mb-3 leading-tight tracking-tight">{ENCOUNTERS[encStep].title}</h2>
+                                        <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-6">
+                                            <p className="text-base text-slate-700 leading-relaxed font-medium">"{ENCOUNTERS[encStep].scenario}"</p>
                                         </div>
-                                        <div className="space-y-4">
+                                        <div className="space-y-3">
                                             {ENCOUNTERS[encStep].options.map((opt) => (
-                                                <button key={opt.id} onClick={() => handleChoice(opt)} className="w-full text-left p-5 rounded-2xl border-2 border-slate-100 hover:border-teal-400 hover:bg-teal-50/50 transition-all group flex gap-5 items-start">
-                                                    <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center font-black text-slate-500 group-hover:bg-teal-500 group-hover:text-white shrink-0">{opt.id}</div>
+                                                <button key={opt.id} onClick={() => handleChoice(opt)} className="w-full text-left p-3.5 rounded-xl border border-slate-100 hover:border-teal-400 hover:bg-teal-50/50 transition-all group flex gap-3.5 items-start">
+                                                    <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center font-black text-xs text-slate-400 group-hover:bg-teal-500 group-hover:text-white shrink-0">{opt.id}</div>
                                                     <div>
-                                                        <div className="font-bold text-lg text-slate-900 mb-1">{opt.label}</div>
-                                                        <div className="text-sm text-slate-500 leading-relaxed">{opt.desc}</div>
+                                                        <div className="font-bold text-[15px] text-slate-900 mb-0.5">{opt.label}</div>
+                                                        <div className="text-[11px] text-slate-500 leading-snug">{opt.desc}</div>
                                                     </div>
                                                 </button>
                                             ))}
@@ -328,136 +286,132 @@
                         )}
 
                         {screen === 'CONSEQUENCE' && choice && (
-                            <div className="max-w-2xl mx-auto text-center mt-10">
-                                <div className="mb-8">
-                                    <div className={`inline-flex items-center justify-center w-24 h-24 rounded-full mb-6 shadow-xl ${choice.tdDelta <= 0 ? 'bg-teal-100 text-teal-600' : 'bg-red-100 text-red-600'}`}>
-                                        {choice.tdDelta <= 0 ? <Icon name="check-circle-2" className="w-12 h-12" /> : <Icon name="x-circle" className="w-12 h-12" />}
+                            <div className="max-w-xl mx-auto text-center mt-6">
+                                <div className="mb-6">
+                                    <div className={`inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 shadow-md ${choice.tdDelta <= 0 ? 'bg-teal-50 text-teal-600' : 'bg-red-50 text-red-600'}`}>
+                                        {choice.tdDelta <= 0 ? <Icon name="check-circle-2" className="w-8 h-8" /> : <Icon name="x-circle" className="w-8 h-8" />}
                                     </div>
-                                    <h2 className="text-3xl font-black mb-4">{choice.consTitle}</h2>
-                                    <p className="text-lg text-slate-600 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">{choice.consText}</p>
+                                    <h2 className="text-2xl font-black mb-2">{choice.consTitle}</h2>
+                                    <p className="text-base text-slate-600 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">{choice.consText}</p>
                                 </div>
-                                <div className="flex gap-4 justify-center mb-12">
-                                    <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm w-40">
-                                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Tech Debt</div>
-                                        <div className={`text-2xl font-black ${choice.tdDelta > 0 ? 'text-red-500' : 'text-teal-500'}`}>{choice.tdDelta > 0 ? '+' : ''}{choice.tdDelta}%</div>
+                                <div className="flex gap-3 justify-center mb-8">
+                                    <div className="bg-white p-3 rounded-xl border border-slate-100 w-32 shadow-sm">
+                                        <div className="text-[8px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Tech Debt</div>
+                                        <div className={`text-xl font-black ${choice.tdDelta > 0 ? 'text-red-500' : 'text-teal-500'}`}>{choice.tdDelta > 0 ? '+' : ''}{choice.tdDelta}%</div>
                                     </div>
-                                    <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm w-40">
-                                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Free Time</div>
-                                        <div className={`text-2xl font-black ${choice.ftDelta < 0 ? 'text-red-500' : 'text-teal-500'}`}>{choice.ftDelta > 0 ? '+' : ''}{choice.ftDelta}%</div>
+                                    <div className="bg-white p-3 rounded-xl border border-slate-100 w-32 shadow-sm">
+                                        <div className="text-[8px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Free Time</div>
+                                        <div className={`text-xl font-black ${choice.ftDelta < 0 ? 'text-red-500' : 'text-teal-500'}`}>{choice.ftDelta > 0 ? '+' : ''}{choice.ftDelta}%</div>
                                     </div>
                                 </div>
-                                <button onClick={handleNextEncounter} className="px-12 py-5 bg-slate-900 text-white rounded-full font-bold shadow-xl hover:-translate-y-1 transition-all uppercase text-sm tracking-widest">
-                                    {encStep < ENCOUNTERS.length - 1 ? 'Next Scenario' : 'View Final Verdict'} <Icon name="chevron-right" className="inline w-5 h-5 ml-2"/>
+                                <button onClick={handleNextEncounter} className="px-10 py-3.5 bg-slate-900 text-white rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition-all uppercase text-[10px] tracking-widest">
+                                    {encStep < ENCOUNTERS.length - 1 ? 'Next Scenario' : 'View Final Verdict'} <Icon name="chevron-right" className="inline w-4 h-4 ml-1.5"/>
                                 </button>
                             </div>
                         )}
 
                         {screen === 'RESULTS' && (
-                            <div className="max-w-6xl mx-auto animate-in fade-in duration-1000">
+                            <div className="animate-in fade-in duration-700">
                                 {renderHeader(4, "The Verdict", 4)}
-                                <div className="grid md:grid-cols-2 gap-8 mb-16">
-                                    <div className="bg-white rounded-[2.5rem] p-10 shadow-xl border border-slate-100 text-center flex flex-col justify-center">
-                                        <div className={`w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center ${techDebt >= 50 ? 'bg-red-50' : 'bg-teal-50'}`}>
-                                            <Icon name={CHARACTERS.find(c => c.id === character)?.icon || 'brain'} className={`w-12 h-12 ${techDebt >= 50 ? 'text-red-400' : 'text-teal-400'}`} />
+                                <div className="grid md:grid-cols-2 gap-6 mb-10">
+                                    <div className="bg-white rounded-[2rem] p-8 shadow-lg border border-slate-50 text-center flex flex-col justify-center">
+                                        <div className={`w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center ${techDebt >= 50 ? 'bg-red-50' : 'bg-teal-50'}`}>
+                                            <Icon name={CHARACTERS.find(c => c.id === character)?.icon || 'brain'} className={`w-8 h-8 ${techDebt >= 50 ? 'text-red-400' : 'text-teal-400'}`} />
                                         </div>
-                                        <h2 className={`text-2xl font-black mb-4 ${techDebt >= 50 ? 'text-red-600' : 'text-teal-600'}`}>
-                                            {techDebt >= 50 ? "System Alert: High Burnout Risk." : "Solid Foundation. Hidden Leaks remain."}
+                                        <h2 className={`text-xl font-black mb-2 ${techDebt >= 50 ? 'text-red-600' : 'text-teal-600'}`}>
+                                            {techDebt >= 50 ? "High Burnout Risk." : "Solid Foundation."}
                                         </h2>
-                                        <p className="text-slate-600 mb-8 leading-relaxed">
-                                            {techDebt >= 50 ? "Your tech stack is running you, instead of you running the business." : "You made smart choices. But generic integrations and manual ops are still quietly draining your revenue potential."}
+                                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                                            {techDebt >= 50 ? "Your tech stack is running you, instead of you running the business." : "You made smart choices. But generic integrations are still quietly draining your revenue."}
                                         </p>
-                                        <div className="flex gap-4 justify-center">
-                                            <div className="bg-slate-50 px-6 py-4 rounded-2xl">
-                                                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Chaos Score</div>
-                                                <div className="text-2xl font-black text-slate-900">{techDebt}%</div>
+                                        <div className="flex gap-3 justify-center">
+                                            <div className="bg-slate-50 px-4 py-3 rounded-xl border border-slate-100">
+                                                <div className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Chaos</div>
+                                                <div className="text-xl font-black text-slate-900">{techDebt}%</div>
                                             </div>
-                                            <div className="bg-slate-50 px-6 py-4 rounded-2xl">
-                                                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Time Freedom</div>
-                                                <div className="text-2xl font-black text-slate-900">{freeTime}%</div>
+                                            <div className="bg-slate-50 px-4 py-3 rounded-xl border border-slate-100">
+                                                <div className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Time</div>
+                                                <div className="text-xl font-black text-slate-900">{freeTime}%</div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="bg-slate-900 rounded-[2.5rem] p-10 shadow-2xl text-white relative flex flex-col justify-center border-4 border-slate-800 text-center">
-                                        <div className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Estimated Monthly Leakage</div>
-                                        <div className="text-6xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-br from-teal-300 to-emerald-500 tracking-tighter mb-4">
+                                    <div className="bg-slate-900 rounded-[2rem] p-8 shadow-xl text-white flex flex-col justify-center border-2 border-slate-800 text-center">
+                                        <div className="text-slate-400 text-[8px] font-bold uppercase tracking-widest mb-2">Estimated Monthly Leakage</div>
+                                        <div className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br from-teal-300 to-emerald-500 tracking-tighter mb-4">
                                             ${Math.round((tools.length * 2000 + techDebt * 150) * (1 - slider/115)).toLocaleString()}
                                         </div>
-                                        <div className="bg-slate-800/50 p-6 rounded-3xl">
-                                            <div className="flex justify-between items-end mb-4">
-                                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Optimize Architecture</span>
-                                                <span className="text-lg font-bold text-teal-400">{slider}% Fixes Applied</span>
+                                        <div className="bg-slate-800/40 p-4 rounded-2xl border border-slate-700/50">
+                                            <div className="flex justify-between items-end mb-2">
+                                                <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Optimization Fixes</span>
+                                                <span className="text-sm font-bold text-teal-400">{slider}%</span>
                                             </div>
-                                            <input type="range" min="0" max="100" value={slider} onChange={(e) => setSlider(Number(e.target.value))} className="w-full h-2.5 bg-slate-700 rounded-full appearance-none cursor-pointer accent-teal-400 mb-4" />
-                                            <p className="text-xs text-slate-400">Drag the slider to see how custom Vibe-Coded infrastructure recovers revenue instantly.</p>
+                                            <input type="range" min="0" max="100" value={slider} onChange={(e) => setSlider(Number(e.target.value))} className="w-full h-1.5 bg-slate-700 rounded-full appearance-none cursor-pointer accent-teal-400 mb-2" />
+                                            <p className="text-[10px] text-slate-400">Drag to apply custom Vibe-Code fixes.</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="text-center mb-10">
-                                    <h3 className="text-3xl font-black text-slate-900 mb-4">Choose Your Next Move.</h3>
-                                    <p className="text-slate-500 text-lg">Stop renting. Start owning your systems. Pick the path that fits you best.</p>
-                                </div>
-                                <div className="grid lg:grid-cols-3 gap-6 mb-12">
-                                    <div className="bg-white p-8 rounded-[2rem] border-2 border-slate-100 hover:border-slate-300 transition-all group flex flex-col">
-                                        <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 text-slate-600"><Icon name="code-2" className="w-7 h-7" /></div>
-                                        <h4 className="text-xl font-black text-slate-900 mb-2">Master Vibe-Coding</h4>
-                                        <p className="text-slate-500 text-sm leading-relaxed mb-8 flex-1">Learn to build tools like this yourself. I teach creators how to co-author software with AI.</p>
-                                        <button onClick={() => handlePathSelect('PLAYGROUND')} className="w-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-sm font-bold py-4 rounded-xl transition-colors uppercase tracking-widest">Join The Playground</button>
+                                <div className="grid lg:grid-cols-3 gap-4 mb-8">
+                                    <div className="bg-white p-6 rounded-2xl border border-slate-100 hover:border-slate-300 transition-all flex flex-col">
+                                        <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center mb-4 text-slate-600"><Icon name="code-2" className="w-5 h-5" /></div>
+                                        <h4 className="text-base font-black text-slate-900 mb-1">Master Vibe-Coding</h4>
+                                        <p className="text-slate-500 text-xs leading-relaxed mb-4 flex-1">Learn to build tools yourself with AI.</p>
+                                        <button onClick={() => handlePathSelect('PLAYGROUND')} className="w-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-[10px] font-bold py-3 rounded-lg uppercase tracking-widest">Join Playground</button>
                                     </div>
-                                    <div className="bg-slate-900 p-8 rounded-[2rem] border-2 border-slate-800 hover:border-teal-500 transition-all group flex flex-col relative overflow-hidden text-white">
-                                        <div className="w-14 h-14 rounded-2xl bg-slate-800 flex items-center justify-center mb-6 text-teal-400"><Icon name="shield-check" className="w-7 h-7" /></div>
-                                        <h4 className="text-xl font-black mb-2">Claim Your Architecture</h4>
-                                        <p className="text-slate-400 text-sm leading-relaxed mb-8 flex-1">Drop a CSV export of your community logs, and I will architect a bulletproof backend.</p>
-                                        <button onClick={() => handlePathSelect('AUDIT')} className="w-full bg-teal-500 hover:bg-teal-400 text-white text-sm font-bold py-4 rounded-xl shadow-lg uppercase tracking-widest">Request Strategy Audit</button>
+                                    <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 hover:border-teal-500 transition-all flex flex-col text-white">
+                                        <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center mb-4 text-teal-400"><Icon name="shield-check" className="w-5 h-5" /></div>
+                                        <h4 className="text-base font-black mb-1">Claim Your Architecture</h4>
+                                        <p className="text-slate-400 text-xs leading-relaxed mb-4 flex-1">I will architect your custom backend.</p>
+                                        <button onClick={() => handlePathSelect('AUDIT')} className="w-full bg-teal-500 hover:bg-teal-400 text-white text-[10px] font-bold py-3 rounded-lg uppercase tracking-widest">Request Audit</button>
                                     </div>
-                                    <div className="bg-gradient-to-br from-indigo-50 to-violet-50 p-8 rounded-[2rem] border-2 border-indigo-100 hover:border-indigo-300 transition-all group flex flex-col">
-                                        <div className="w-14 h-14 rounded-2xl bg-indigo-100 flex items-center justify-center mb-6 text-indigo-600"><Icon name="gamepad-2" className="w-7 h-7" /></div>
-                                        <h4 className="text-xl font-black text-indigo-950 mb-2">Gamify Your Funnel</h4>
-                                        <p className="text-indigo-800/70 text-sm leading-relaxed mb-8 flex-1">Impressed by this interactive quest? I will design and build a custom simulator for your niche.</p>
-                                        <button onClick={() => handlePathSelect('GAME')} className="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold py-4 rounded-xl shadow-lg uppercase tracking-widest">Build My Game</button>
+                                    <div className="bg-gradient-to-br from-indigo-50 to-violet-50 p-6 rounded-2xl border border-indigo-100 hover:border-indigo-300 transition-all flex flex-col">
+                                        <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center mb-4 text-indigo-600"><Icon name="gamepad-2" className="w-5 h-5" /></div>
+                                        <h4 className="text-base font-black text-indigo-950 mb-1">Gamify Your Funnel</h4>
+                                        <p className="text-indigo-800/70 text-xs leading-relaxed mb-4 flex-1">Request a custom simulator for your niche.</p>
+                                        <button onClick={() => handlePathSelect('GAME')} className="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold py-3 rounded-lg uppercase tracking-widest">Build My Game</button>
                                     </div>
                                 </div>
-                                <div className="text-center pb-10">
-                                    <button onClick={resetSim} className="text-slate-400 hover:text-slate-800 font-bold uppercase text-[10px] tracking-widest inline-flex items-center gap-2 transition-colors"><Icon name="refresh-cw" className="w-3 h-3"/> Replay Simulator</button>
+                                <div className="text-center pb-6">
+                                    <button onClick={resetSim} className="text-slate-400 hover:text-slate-800 font-bold uppercase text-[8px] tracking-widest inline-flex items-center gap-1.5 transition-colors"><Icon name="refresh-cw" className="w-2.5 h-2.5"/> Replay</button>
                                 </div>
                             </div>
                         )}
 
                         {screen === 'LEAD_CAPTURE' && (
-                            <div className="max-w-4xl mx-auto animate-in fade-in duration-700 mt-8">
-                                <button onClick={() => setScreen('RESULTS')} className="text-slate-400 hover:text-slate-800 mb-8 font-bold text-[10px] tracking-widest uppercase inline-flex items-center"><Icon name="arrow-left" className="inline w-4 h-4 mr-2"/> Back to Results</button>
-                                <div className="grid md:grid-cols-5 gap-8">
-                                    <div className="md:col-span-3 bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
-                                        <h2 className="text-3xl font-black text-slate-900 mb-2">{capturePath === 'PLAYGROUND' ? "Let's get you inside." : capturePath === 'AUDIT' ? "Smart move. Let's talk." : "Let's build your magnet."}</h2>
-                                        <p className="text-slate-500 mb-8">Drop your info below. No tech drama, guaranteed.</p>
-                                        <form onSubmit={submitLead} className="space-y-6">
+                            <div className="max-w-3xl mx-auto animate-in fade-in duration-500 mt-2">
+                                <button onClick={() => setScreen('RESULTS')} className="text-slate-400 hover:text-slate-800 mb-6 font-bold text-[9px] tracking-widest uppercase inline-flex items-center"><Icon name="arrow-left" className="inline w-3 h-3 mr-1.5"/> Back</button>
+                                <div className="grid md:grid-cols-5 gap-6">
+                                    <div className="md:col-span-3 bg-white p-6 md:p-8 rounded-[2rem] shadow-lg border border-slate-100">
+                                        <h2 className="text-2xl font-black text-slate-900 mb-1">{capturePath === 'PLAYGROUND' ? "Let's get you inside." : capturePath === 'AUDIT' ? "Smart move. Let's talk." : "Let's build your magnet."}</h2>
+                                        <p className="text-slate-500 text-xs mb-6">Leave your contact below. No tech drama.</p>
+                                        <form onSubmit={submitLead} className="space-y-4">
                                             <div>
-                                                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Your Name</label>
-                                                <input type="text" required value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 text-slate-900 outline-none focus:border-teal-500" placeholder="John Doe" />
+                                                <label className="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">Your Name</label>
+                                                <input type="text" required value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="w-full bg-slate-50 border border-slate-100 rounded-lg px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-teal-500" placeholder="John Doe" />
                                             </div>
                                             <div>
-                                                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Contact Method</label>
-                                                <div className="flex gap-4">
-                                                    <button type="button" onClick={() => setContactMethod('telegram')} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border-2 font-bold text-sm ${contactMethod === 'telegram' ? 'bg-[#E3F2FA] border-[#229ED9] text-[#229ED9]' : 'bg-white border-slate-100 text-slate-400'}`}><Icon name="send" className="w-4 h-4" /> Telegram</button>
-                                                    <button type="button" onClick={() => setContactMethod('whatsapp')} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border-2 font-bold text-sm ${contactMethod === 'whatsapp' ? 'bg-[#E7F8F0] border-[#25D366] text-[#25D366]' : 'bg-white border-slate-100 text-slate-400'}`}><Icon name="message-square" className="w-4 h-4" /> WhatsApp</button>
+                                                <label className="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">Contact Method</label>
+                                                <div className="flex gap-2">
+                                                    <button type="button" onClick={() => setContactMethod('telegram')} className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg border font-bold text-xs ${contactMethod === 'telegram' ? 'bg-[#E3F2FA] border-[#229ED9] text-[#229ED9]' : 'bg-white border-slate-100 text-slate-400'}`}><Icon name="send" className="w-3.5 h-3.5" /> TG</button>
+                                                    <button type="button" onClick={() => setContactMethod('whatsapp')} className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg border font-bold text-xs ${contactMethod === 'whatsapp' ? 'bg-[#E7F8F0] border-[#25D366] text-[#25D366]' : 'bg-white border-slate-100 text-slate-400'}`}><Icon name="message-square" className="w-3.5 h-3.5" /> WA</button>
                                                 </div>
                                             </div>
                                             <div>
-                                                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">{contactMethod === 'telegram' ? 'Telegram (@)' : 'WhatsApp Number'}</label>
-                                                <input type="text" required value={formData.handle} onChange={(e) => setFormData({...formData, handle: e.target.value})} className="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 text-slate-900 outline-none focus:border-teal-500" placeholder={contactMethod === 'telegram' ? '@yourhandle' : '+1...'} />
+                                                <label className="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">{contactMethod === 'telegram' ? 'Telegram (@)' : 'WhatsApp Number'}</label>
+                                                <input type="text" required value={formData.handle} onChange={(e) => setFormData({...formData, handle: e.target.value})} className="w-full bg-slate-50 border border-slate-100 rounded-lg px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-teal-500" placeholder={contactMethod === 'telegram' ? '@handle' : '+1...'} />
                                             </div>
-                                            <button type="submit" className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-xl uppercase tracking-widest mt-4 hover:scale-105 transition-all">Send Request & Continue</button>
+                                            <button type="submit" className="w-full bg-slate-900 text-white font-bold py-3.5 rounded-xl shadow-lg uppercase text-[10px] tracking-widest mt-2 hover:bg-black transition-all">Send & Continue</button>
                                         </form>
                                     </div>
-                                    <div className="md:col-span-2 space-y-6">
-                                        <div className="bg-gradient-to-br from-teal-500 to-emerald-600 rounded-[2rem] p-6 text-white shadow-xl">
-                                            <h3 className="text-xl font-black mb-2">Free Skool Access</h3>
-                                            <p className="text-teal-50 text-sm mb-4 leading-relaxed">By submitting, you'll join the <strong>Vibe Code Playground</strong> on Skool automatically.</p>
+                                    <div className="md:col-span-2 space-y-4">
+                                        <div className="bg-gradient-to-br from-teal-500 to-emerald-600 rounded-2xl p-5 text-white shadow-md">
+                                            <h3 className="text-base font-black mb-1">Free Skool Access</h3>
+                                            <p className="text-teal-50 text-[10px] leading-relaxed">Join <strong>Vibe Code Playground</strong> automatically.</p>
                                         </div>
-                                        <div className={`bg-white rounded-[2rem] p-6 border-2 ${shared ? 'border-teal-400 bg-teal-50' : 'border-indigo-100'}`}>
-                                            <h3 className="text-lg font-black text-slate-900 mb-2">Unlock the Secret PDF</h3>
-                                            <p className="text-slate-500 text-sm mb-4 leading-relaxed">Share your survival score to unlock the "Zero-Syntax" prompts guide.</p>
-                                            <button onClick={() => setShared(true)} className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm transition-all ${shared ? 'bg-teal-100 text-teal-700' : 'bg-indigo-50 text-indigo-600'}`}>
-                                                {shared ? <Icon name="check" className="w-4 h-4" /> : <Icon name="share-2" className="w-4 h-4" />} {shared ? 'Unlocked!' : 'Share to Unlock'}
+                                        <div className={`bg-white rounded-2xl p-5 border ${shared ? 'border-teal-400 bg-teal-50' : 'border-indigo-50'}`}>
+                                            <h3 className="text-sm font-black text-slate-900 mb-1">Unlock Secret PDF</h3>
+                                            <p className="text-slate-500 text-[10px] mb-3 leading-relaxed">Share your score to unlock the guide.</p>
+                                            <button onClick={() => setShared(true)} className={`w-full flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-bold text-[10px] transition-all ${shared ? 'bg-teal-100 text-teal-700' : 'bg-indigo-50 text-indigo-600'}`}>
+                                                {shared ? <Icon name="check" className="w-3.5 h-3.5" /> : <Icon name="share-2" className="w-3.5 h-3.5" />} {shared ? 'Unlocked!' : 'Share to Unlock'}
                                             </button>
                                         </div>
                                     </div>
@@ -466,11 +420,11 @@
                         )}
 
                         {screen === 'SUCCESS' && (
-                            <div className="max-w-2xl mx-auto text-center mt-20 animate-in zoom-in-95 duration-700">
-                                <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-teal-100 text-teal-600 mb-8 shadow-xl"><Icon name="check-circle-2" className="w-12 h-12" /></div>
-                                <h2 className="text-4xl font-black text-slate-900 mb-4">Application Received!</h2>
-                                <p className="text-lg text-slate-500 mb-10">Redirecting to Skool community in a moment...</p>
-                                <div className="w-12 h-12 border-4 border-slate-200 border-t-teal-500 rounded-full animate-spin mx-auto"></div>
+                            <div className="max-w-xl mx-auto text-center mt-12 animate-in zoom-in-95 duration-500">
+                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-teal-100 text-teal-600 mb-6 shadow-md"><Icon name="check-circle-2" className="w-8 h-8" /></div>
+                                <h2 className="text-3xl font-black text-slate-900 mb-2">Success!</h2>
+                                <p className="text-base text-slate-500 mb-8">Redirecting to community...</p>
+                                <div className="w-10 h-10 border-4 border-slate-100 border-t-teal-500 rounded-full animate-spin mx-auto"></div>
                             </div>
                         )}
                     </main>
