@@ -24,19 +24,30 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect, createElement } = React;
+        const { useState, useEffect, useRef, createElement } = React;
         
         // Lucide Icon Helper
         const Icon = ({ name, className }) => {
-            const iconName = name.charAt(0).toUpperCase() + name.slice(1);
-            return <i data-lucide={name} className={className}></i>;
+            const spanRef = useRef(null);
+            
+            useEffect(() => {
+                if (spanRef.current) {
+                    spanRef.current.innerHTML = `<i data-lucide="${name}" class="${className || ''}"></i>`;
+                    window.lucide.createIcons({
+                        root: spanRef.current,
+                        nameAttr: 'data-lucide'
+                    });
+                }
+            }, [name, className]);
+            
+            return <span ref={spanRef} className="inline-flex items-center justify-center"></span>;
         };
 
         // --- DATA MODELS ---
         const CHARACTERS = [
             { id: 'WIZARD', title: 'The Creator', subtitle: 'Content Visionary', desc: 'You create world-class lessons, but in the backend, you are the bottleneck. Every tech update feels like a chore.', icon: 'wand-2', color: 'text-violet-500', bg: 'bg-violet-100', borderColor: 'border-violet-200' },
             { id: 'SULTAN', title: 'The Leader', subtitle: 'Community Builder', desc: 'You launched a premium community. But you secretly fear it will turn into a ghost town the second you step away.', icon: 'crown', color: 'text-amber-500', bg: 'bg-amber-100', borderColor: 'border-amber-200' },
-            { id: 'COACH', title: 'The Expert', subtitle: 'High-Ticket Advisor', desc: 'You sell premium programs (k+), but 80% of your day is hijacked by manual scheduling and repetitive support.', icon: 'target', color: 'text-rose-500', bg: 'bg-rose-100', borderColor: 'border-rose-200' }
+            { id: 'COACH', title: 'The Expert', subtitle: 'High-Ticket Advisor', desc: 'You sell premium programs ($5k+), but 80% of your day is hijacked by manual scheduling and repetitive support.', icon: 'target', color: 'text-rose-500', bg: 'bg-rose-100', borderColor: 'border-rose-200' }
         ];
 
         const TOOLS = [
@@ -157,8 +168,6 @@
             const [contactMethod, setContactMethod] = useState('telegram');
             const [formData, setFormData] = useState({ name: '', handle: '' });
             const [shared, setShared] = useState(false);
-
-            useEffect(() => { lucide.createIcons(); }, [screen, encStep, choice]);
 
             const handleToolToggle = (id) => {
                 const nextTools = tools.includes(id) ? tools.filter(x => x !== id) : [...tools, id];
@@ -415,7 +424,7 @@
 
                         {screen === 'LEAD_CAPTURE' && (
                             <div className="max-w-4xl mx-auto animate-in fade-in duration-700 mt-8">
-                                <button onClick={() => setScreen('RESULTS')} className="text-slate-400 hover:text-slate-800 mb-8 font-bold text-[10px] tracking-widest uppercase inline-flex items-center">← Back to Results</button>
+                                <button onClick={() => setScreen('RESULTS')} className="text-slate-400 hover:text-slate-800 mb-8 font-bold text-[10px] tracking-widest uppercase inline-flex items-center"><Icon name="arrow-left" className="inline w-4 h-4 mr-2"/> Back to Results</button>
                                 <div className="grid md:grid-cols-5 gap-8">
                                     <div className="md:col-span-3 bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
                                         <h2 className="text-3xl font-black text-slate-900 mb-2">{capturePath === 'PLAYGROUND' ? "Let's get you inside." : capturePath === 'AUDIT' ? "Smart move. Let's talk." : "Let's build your magnet."}</h2>
