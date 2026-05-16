@@ -14,12 +14,14 @@
         .animate-cat { animation: bounce-subtle 3s infinite ease-in-out; }
         .progress-bar-mint { background-color: #00B69B; }
         .progress-bar-danger { background-color: #EF4444; }
+        input[type=range]::-webkit-slider-runnable-track { background: #f3f4f6; border-radius: 10px; height: 8px; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; background: #00B69B; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: -6px; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen flex items-center justify-center p-4">
 
     <!-- GAME CONTAINER -->
-    <div id="game-root" class="max-w-4xl w-full bg-white quiet-luxury-card p-8 md:p-12 relative overflow-hidden">
+    <div id="game-root" class="max-w-5xl w-full bg-white quiet-luxury-card p-8 md:p-12 relative overflow-hidden min-h-[600px] flex flex-col justify-center">
         <!-- Content will be injected here by script -->
     </div>
 
@@ -27,7 +29,7 @@
     <div id="mascot-root" class="fixed bottom-8 right-8 z-50 animate-cat hidden md:block">
         <div class="bg-white shadow-xl rounded-full p-6 border border-gray-100 flex items-center space-x-4">
             <span id="cat-emoji" class="text-4xl">🐱</span>
-            <div class="max-w-[200px]">
+            <div class="max-w-[220px]">
                 <p id="cat-message" class="text-sm font-medium leading-tight text-gray-600">"Meow! Ready to launch your empire?"</p>
             </div>
         </div>
@@ -48,7 +50,8 @@
                     scenario: 'A high-ticket lead comments on your viral post to get your free guide. How does your backend handle it?',
                     options: [
                         { id: 'A', text: 'Trigger standard ManyChat automation blueprint.', debt: 20, time: -15, msg: "😿 Meta API Timeout! ManyChat delayed by 12h. Lead left!", emoji: "😿" },
-                        { id: 'B', text: 'Deploy a lightweight custom Vibe-Code webhook.', debt: -10, time: 15, msg: "😸 Instant delivery! Lead qualified in 2 seconds. Pure magic!", emoji: "😸" }
+                        { id: 'B', text: 'Hire a VA to manually send links in DMs.', debt: 5, time: -30, msg: "🐱 Human error! VA missed 30% of messages during sleep.", emoji: "🐱" },
+                        { id: 'C', text: 'Deploy a lightweight custom Vibe-Code webhook.', debt: -10, time: 15, msg: "😸 Instant delivery! Lead qualified in 2 seconds. Pure magic!", emoji: "😸" }
                     ]
                 },
                 {
@@ -57,7 +60,8 @@
                     scenario: '50 new paid members just joined. How do you keep them past month 1?',
                     options: [
                         { id: 'A', text: 'Enable points-for-likes & leaderboards (Badge-ification).', debt: 15, time: -10, msg: "🐱 Mature audience got annoyed by spam. Community is dying.", emoji: "🐱" },
-                        { id: 'B', text: 'Automate high-value peer-to-peer connection rituals.', debt: -15, time: 20, msg: "😻 LTV goes to the moon! They are making friends automatically!", emoji: "😻" }
+                        { id: 'B', text: 'Manually welcome everyone & record personal videos.', debt: 0, time: -50, msg: "😿 You are burnt out. Scaling stopped because of YOU.", emoji: "😿" },
+                        { id: 'C', text: 'Automate high-value peer-to-peer connection rituals.', debt: -15, time: 20, msg: "😻 LTV goes to the moon! They are making friends automatically!", emoji: "😻" }
                     ]
                 },
                 {
@@ -65,26 +69,29 @@
                     title: '🌪 ENCOUNTER 3: The Scaling Storm',
                     scenario: 'Your course is blowing up. You need to segment users into VIP vs Starter tracks.',
                     options: [
-                        { id: 'A', text: 'Build a complex Zapier/Make loop between 5 different apps.', debt: 25, time: -20, msg: "🙀 IT-Frankenstein Alert! A single update broke the whole chain.", emoji: "🙀" },
-                        { id: 'B', text: 'Code a direct conditional database routing script.', debt: -10, time: 10, msg: "😸 Solid as a rock. 100% reliability, zero monthly Zapier fees.", emoji: "😸" }
+                        { id: 'A', text: 'Build a complex Zapier/Make loop between 5 apps.', debt: 25, time: -20, msg: "🙀 IT-Frankenstein Alert! A single update broke the chain.", emoji: "🙀" },
+                        { id: 'B', text: 'Use a "Global" all-in-one platform and pay 30% tax.', debt: 10, time: -10, msg: "😿 Safe, but you are a hostage to their rigid pricing.", emoji: "😿" },
+                        { id: 'C', text: 'Code a direct conditional database routing script.', debt: -10, time: 10, msg: "😸 Solid as a rock. 100% reliability, zero Zapier fees.", emoji: "😸" }
                     ]
                 },
                 {
                     id: 'SAAS_TRAP',
                     title: '⛓ ENCOUNTER 4: The SaaS Trap',
-                    scenario: 'You want a unique interactive dashboard. Your platform (Kajabi/GHL) says "It\'s not a feature yet".',
+                    scenario: 'You want a unique interactive dashboard. Your platform says "Not a feature yet".',
                     options: [
                         { id: 'A', text: 'Wait for their next update and try to hack it with CSS.', debt: 10, time: -15, msg: "😿 Stuck in their box. Your business is limited by their dev roadmap.", emoji: "😿" },
-                        { id: 'B', text: 'Build a standalone micro-app and own your logic 100%.', debt: -15, time: 20, msg: "😼 Freedom! You own the tech, you own the experience.", emoji: "😼" }
+                        { id: 'B', text: 'Buy a 3rd party plugin and tape it to your site.', debt: 20, time: -10, msg: "🙀 Loading speed dropped by 4s. Customers are leaving.", emoji: "🙀" },
+                        { id: 'C', text: 'Build a standalone micro-app and own your logic 100%.', debt: -15, time: 20, msg: "😼 Freedom! You own the tech, you own the experience.", emoji: "😼" }
                     ]
                 },
                 {
                     id: 'SURVIVAL_FINAL',
                     title: '🔥 ENCOUNTER 5: The Ultimate Vibe-Check',
-                    scenario: 'You want to build a gamified lead magnet exactly like the one you are playing now. How?',
+                    scenario: 'You want to build a gamified lead magnet like this one. How?',
                     options: [
-                        { id: 'A', text: 'Pay an agency $10k and wait for 2 months.', debt: 30, time: -10, msg: "😿 Slow and expensive. You are disconnected from your own tech.", emoji: "😿" },
-                        { id: 'B', text: 'Co-author it with AI (Vibe Coding) in just a few hours.', debt: -20, time: 25, msg: "😻 Bingo! This game was built exactly like that. Ready to learn?", emoji: "😻" }
+                        { id: 'A', text: 'Pay an agency $10k and wait for 2 months.', debt: 30, time: -10, msg: "😿 Slow and expensive. You are disconnected from your tech.", emoji: "😿" },
+                        { id: 'B', text: 'Try to piece it together with no-code "Quizzes".', debt: 15, time: -20, msg: "🐱 Looks cheap. Mature clients won't trust the results.", emoji: "🐱" },
+                        { id: 'C', text: 'Co-author it with AI (Vibe Coding) in just a few hours.', debt: -20, time: 25, msg: "😻 Bingo! This game was built exactly like that. Ready?", emoji: "😻" }
                     ]
                 }
             ],
@@ -95,8 +102,6 @@
 
         function render() {
             const root = document.getElementById('game-root');
-            const catEmoji = document.getElementById('cat-emoji');
-            const catMessage = document.getElementById('cat-message');
 
             if (state.screen === 'CHARACTER_SELECT') {
                 root.innerHTML = `
@@ -110,7 +115,7 @@
                         ${renderCharCard('COACH', '🎯', 'The High-Ticket Coach', 'Losing 80% of time to manual admin tasks.')}
                     </div>
                     <div class="mt-12 text-center">
-                        <button onclick="startSimulation()" class="bg-teal-500 text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-teal-600 transition-all ${!state.character ? 'opacity-50 cursor-not-allowed' : ''}" ${!state.character ? 'disabled' : ''}>
+                        <button onclick="startSimulation()" class="bg-teal-500 text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-teal-600 transition-all ${!state.character ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105 active:scale-95'}" ${!state.character ? 'disabled' : ''}>
                             Start Simulation
                         </button>
                     </div>
@@ -138,7 +143,7 @@
                             <p class="text-sm font-bold text-gray-500">TECHNICAL DEBT</p>
                             <p class="text-2xl font-bold ${state.techDebt > 50 ? 'text-red-500' : 'text-gray-900'}">${state.techDebt}%</p>
                         </div>
-                        <button onclick="goToGauntlet()" class="bg-gray-900 text-white px-8 py-3 rounded-full font-bold hover:bg-black transition-all">
+                        <button onclick="goToGauntlet()" class="bg-gray-900 text-white px-8 py-3 rounded-full font-bold hover:bg-black transition-all hover:scale-105 active:scale-95">
                             Proceed to Launch Day
                         </button>
                     </div>
@@ -146,16 +151,18 @@
             } else if (state.screen === 'LAUNCH_GAUNTLET') {
                 const encounter = state.encounters[state.encounterStep];
                 root.innerHTML = `
-                    <div class="text-center mb-8">
+                    <div class="text-center mb-10">
                         <span class="bg-red-50 text-red-500 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Encounter ${state.encounterStep + 1} of 5</span>
                         <h2 class="text-3xl font-bold mt-4">${encounter.title}</h2>
-                        <p class="text-gray-500 mt-2 max-w-lg mx-auto">${encounter.scenario}</p>
+                        <p class="text-gray-500 mt-2 max-w-lg mx-auto leading-relaxed">${encounter.scenario}</p>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         ${encounter.options.map((opt, i) => `
-                            <button onclick="handleEncounterChoice('${opt.id}')" class="p-6 quiet-luxury-card text-left group hover:border-teal-500">
-                                <span class="block text-xs font-bold text-gray-300 mb-2">OPTION ${opt.id}</span>
-                                <p class="text-lg font-semibold text-gray-700 group-hover:text-teal-600">${opt.text}</p>
+                            <button onclick="handleEncounterChoice('${opt.id}')" class="p-6 quiet-luxury-card text-left group hover:border-teal-500 bg-white flex flex-col justify-between h-full">
+                                <div>
+                                    <span class="block text-xs font-bold text-gray-300 mb-3">OPTION ${opt.id}</span>
+                                    <p class="text-base font-semibold text-gray-700 group-hover:text-teal-600 leading-snug">${opt.text}</p>
+                                </div>
                             </button>
                         `).join('')}
                     </div>
@@ -172,34 +179,34 @@
                                 <h2 class="text-4xl font-bold">Your Survival Report</h2>
                                 <div class="p-8 bg-gray-50 rounded-[3rem] text-center border border-gray-100">
                                     <p class="text-sm font-bold text-gray-400 uppercase tracking-widest">Estimated Monthly Leakage</p>
-                                    <p class="text-6xl font-bold text-gray-900 mt-2">$${leakage.toLocaleString()}</p>
-                                    <div class="mt-8 space-y-4">
-                                        <p class="text-xs font-bold text-teal-600 uppercase">Optimize Retention Architecture</p>
+                                    <p class="text-6xl font-bold text-gray-900 mt-2 tracking-tighter">$${leakage.toLocaleString()}</p>
+                                    <div class="mt-8 space-y-4 px-4">
+                                        <p class="text-[10px] font-black text-teal-600 uppercase tracking-widest">Slide to Optimize Architecture</p>
                                         <input type="range" min="0" max="100" value="${state.optimizationSlider}" oninput="updateSlider(this.value)" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-teal-500">
                                     </div>
                                 </div>
                             </div>
-                            <div class="flex flex-col justify-center space-y-6">
-                                <div class="p-6 quiet-luxury-card bg-white border-teal-100">
-                                    <h3 class="text-xl font-bold mb-4">Choose Your Solution:</h3>
+                            <div class="flex flex-col justify-center space-y-4">
+                                <div class="p-6 quiet-luxury-card bg-white border-teal-100 border-2">
+                                    <h3 class="text-lg font-black mb-4 uppercase tracking-tight">Choose Your Solution:</h3>
                                     <div class="space-y-3">
-                                        <button onclick="openLeadForm('VIBE_CODE')" class="w-full p-4 rounded-2xl border border-gray-100 hover:border-teal-500 text-left transition-all group">
+                                        <button onclick="openLeadForm('VIBE_CODE')" class="w-full p-4 rounded-2xl border border-gray-100 hover:border-teal-500 text-left transition-all group hover:bg-teal-50/50">
                                             <p class="font-bold group-hover:text-teal-600">🎓 Master Vibe-Coding</p>
-                                            <p class="text-xs text-gray-400">Join my Playground & learn to build this yourself.</p>
+                                            <p class="text-[11px] text-gray-400">Join my Playground & learn to build this yourself.</p>
                                         </button>
-                                        <button onclick="openLeadForm('FRACTIONAL_CTO')" class="w-full p-4 rounded-2xl bg-gray-900 text-white hover:bg-black text-left transition-all">
+                                        <button onclick="openLeadForm('FRACTIONAL_CTO')" class="w-full p-4 rounded-2xl bg-gray-900 text-white hover:bg-black text-left transition-all hover:scale-[1.02]">
                                             <p class="font-bold">👔 Claim Your Architecture</p>
-                                            <p class="text-xs opacity-70">Hire me as your Fractional CTO to fix everything.</p>
+                                            <p class="text-[11px] opacity-70">Hire me as your Fractional CTO to fix everything.</p>
                                         </button>
                                         <button onclick="openLeadForm('GAMIFY_ME')" class="w-full p-4 rounded-2xl border-2 border-dashed border-teal-500 text-left transition-all hover:bg-teal-50 group">
                                             <p class="font-bold text-teal-600">✨ I want this exact Lead Magnet</p>
-                                            <p class="text-xs text-gray-400">Request a custom interactive quest for your niche.</p>
+                                            <p class="text-[11px] text-gray-400">Request a custom interactive quest for your niche.</p>
                                         </button>
                                     </div>
                                 </div>
                                 <div class="bg-teal-50 p-4 rounded-2xl flex items-center space-x-3">
                                     <span class="text-2xl">🎒</span>
-                                    <p class="text-xs text-teal-800 font-medium">Join <b>Vibe Code Playground</b> on Skool automatically after requesting your audit.</p>
+                                    <p class="text-[11px] text-teal-800 font-medium leading-tight">Join <b>Vibe Code Playground</b> on Skool automatically after requesting your audit.</p>
                                 </div>
                             </div>
                         </div>
@@ -211,10 +218,10 @@
         function renderCharCard(id, emoji, title, desc) {
             const isSelected = state.character === id;
             return `
-                <div onclick="selectCharacter('${id}')" class="p-6 quiet-luxury-card cursor-pointer border-2 ${isSelected ? 'border-teal-500 bg-teal-50' : 'border-gray-100 bg-white'}">
+                <div onclick="selectCharacter('${id}')" class="p-6 quiet-luxury-card cursor-pointer border-2 transition-all ${isSelected ? 'border-teal-500 bg-teal-50 scale-105 shadow-lg' : 'border-gray-100 bg-white hover:border-teal-200'}">
                     <span class="text-4xl block mb-4">${emoji}</span>
                     <h3 class="text-lg font-bold mb-2">${title}</h3>
-                    <p class="text-sm text-gray-500">${desc}</p>
+                    <p class="text-sm text-gray-500 leading-snug">${desc}</p>
                 </div>
             `;
         }
@@ -222,9 +229,9 @@
         function renderTool(name, emoji) {
             const isSelected = state.selectedTools.includes(name);
             return `
-                <div onclick="toggleTool('${name}')" class="p-4 rounded-2xl border-2 cursor-pointer transition-all ${isSelected ? 'border-teal-500 bg-teal-50' : 'border-gray-100 bg-white'}">
+                <div onclick="toggleTool('${name}')" class="p-4 rounded-2xl border-2 cursor-pointer transition-all ${isSelected ? 'border-teal-500 bg-teal-50' : 'border-gray-100 bg-white hover:border-gray-200'}">
                     <span class="text-xl mr-2">${emoji}</span>
-                    <span class="text-xs font-bold">${name}</span>
+                    <span class="text-[11px] font-black uppercase tracking-tighter">${name}</span>
                 </div>
             `;
         }
@@ -235,25 +242,25 @@
             if (state.leadSource === 'GAMIFY_ME') title = "Build Your Interactive Quest";
 
             root.innerHTML = `
-                <div class="max-w-md mx-auto text-center">
+                <div class="max-w-md mx-auto text-center py-6">
                     <h2 class="text-3xl font-bold mb-2">${title}</h2>
                     <p class="text-gray-400 text-sm mb-8">Leave your contact below. No tech drama, guaranteed.</p>
                     <div class="space-y-4 text-left">
                         <div>
-                            <label class="text-xs font-bold text-gray-400 ml-2 uppercase">Your Name</label>
-                            <input type="text" placeholder="Dmitrii Zvezdun" class="w-full p-4 rounded-2xl bg-gray-50 border-none mt-1 focus:ring-2 focus:ring-teal-500">
+                            <label class="text-[10px] font-black text-gray-400 ml-2 uppercase tracking-widest">Your Name</label>
+                            <input type="text" placeholder="Dmitrii Zvezdun" class="w-full p-4 rounded-2xl bg-gray-50 border-none mt-1 focus:ring-2 focus:ring-teal-500 outline-none">
                         </div>
                         <div>
-                            <label class="text-xs font-bold text-gray-400 ml-2 uppercase">Contact (TG or WhatsApp)</label>
-                            <input type="text" placeholder="@yourname or +1..." class="w-full p-4 rounded-2xl bg-gray-50 border-none mt-1 focus:ring-2 focus:ring-teal-500">
+                            <label class="text-[10px] font-black text-gray-400 ml-2 uppercase tracking-widest">Contact (TG or WhatsApp)</label>
+                            <input type="text" placeholder="@yourname or +1..." class="w-full p-4 rounded-2xl bg-gray-50 border-none mt-1 focus:ring-2 focus:ring-teal-500 outline-none">
                         </div>
-                        <button onclick="finish()" class="w-full bg-teal-500 text-white p-4 rounded-2xl font-bold shadow-lg hover:bg-teal-600 mt-4">
+                        <button onclick="finish()" class="w-full bg-teal-500 text-white p-5 rounded-2xl font-bold shadow-lg hover:bg-teal-600 mt-4 transition-all hover:scale-105 active:scale-95">
                             Send Request & Join Skool
                         </button>
                     </div>
                     <div class="mt-8 pt-8 border-t border-gray-100">
-                        <p class="text-xs text-gray-400 mb-4">🎁 Share this quest to unlock <b>"Vibe-Coding Prompts Guide"</b></p>
-                        <button class="text-teal-600 font-bold text-sm">Share to Unlock</button>
+                        <p class="text-[11px] text-gray-400 mb-4 uppercase font-bold tracking-widest">🎁 Share this quest to unlock <b>"Vibe-Coding Prompts Guide"</b></p>
+                        <button class="text-teal-600 font-bold text-sm hover:underline">Share to Unlock</button>
                     </div>
                 </div>
             `;
@@ -297,7 +304,7 @@
                     state.screen = 'RESULTS';
                     render();
                 }
-            }, 2000);
+            }, 2500);
         }
         function updateSlider(v) { 
             state.optimizationSlider = v; 
